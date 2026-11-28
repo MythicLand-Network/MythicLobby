@@ -16,6 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+
 @InjectComponent
 public final class ScoreboardService {
     private final JavaPlugin plugin;
@@ -175,7 +176,9 @@ public final class ScoreboardService {
         }
 
         if (lines.size() > ScoreboardSettings.MAX_LINES) {
-            logger.warning("scoreboard.yml: lines exceed the safe limit of " + ScoreboardSettings.MAX_LINES + ", truncating.");
+            logger.warning(
+                    "scoreboard.yml: lines exceed the safe limit of " + ScoreboardSettings.MAX_LINES + ", truncating."
+            );
             lines = new ArrayList<>(lines.subList(0, ScoreboardSettings.MAX_LINES));
         }
 

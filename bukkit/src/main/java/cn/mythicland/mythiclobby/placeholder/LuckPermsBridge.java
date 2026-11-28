@@ -63,7 +63,8 @@ final class LuckPermsBridge {
     }
 
     @NotNull
-    private LuckPermsBridge.LuckPermsData getLuckPermsData(Object metaData, Object user) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
+    private LuckPermsBridge.LuckPermsData getLuckPermsData(Object metaData, Object user)
+            throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
         String prefix = metaData == null ? "" : stringValue(invokeMethod(metaData, "getPrefix"));
         String suffix = metaData == null ? "" : stringValue(invokeMethod(metaData, "getSuffix"));
         String primaryGroup = stringValue(invokeMethod(user, "getPrimaryGroup"));

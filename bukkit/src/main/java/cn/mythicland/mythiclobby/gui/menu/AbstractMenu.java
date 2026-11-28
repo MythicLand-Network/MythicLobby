@@ -10,7 +10,12 @@ public abstract class AbstractMenu extends cn.mythicland.framework.bukkit.menu.A
     private final int size;
     private final String permission;
 
-    protected AbstractMenu(String id, String title, int size, String permission) {
+    protected AbstractMenu(
+            String id,
+            String title,
+            int size,
+            String permission
+    ) {
         this.id = id;
         this.title = title;
         this.size = size;

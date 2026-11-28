@@ -10,7 +10,12 @@ public class ManagedNpc {
     private Object runtimeNpc;
     private List<String> renderedDisplayLines;
 
-    public ManagedNpc(StoredNpc storedNpc, Object runtimeNpc, List<String> renderedDisplayLines, boolean dynamicDisplay) {
+    public ManagedNpc(
+            StoredNpc storedNpc,
+            Object runtimeNpc,
+            List<String> renderedDisplayLines,
+            boolean dynamicDisplay
+    ) {
         this.storedNpc = storedNpc;
         this.runtimeNpc = runtimeNpc;
         this.renderedDisplayLines = new ArrayList<>(renderedDisplayLines);

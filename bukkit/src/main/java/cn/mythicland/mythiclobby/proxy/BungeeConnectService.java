@@ -101,10 +101,13 @@ public final class BungeeConnectService implements PluginMessageListener {
 
     public void connect(Player player, String serverName) {
         try {
-            sendPluginMessage(player, output -> {
-                output.writeUTF("Connect");
-                output.writeUTF(serverName);
-            });
+            sendPluginMessage(
+                    player,
+                    output -> {
+                        output.writeUTF("Connect");
+                        output.writeUTF(serverName);
+                    }
+            );
         } catch (IOException exception) {
             throw new IllegalStateException("Failed to send BungeeCord connect message", exception);
         }
@@ -174,10 +177,13 @@ public final class BungeeConnectService implements PluginMessageListener {
         }
 
         try {
-            sendPluginMessage(sender, output -> {
-                output.writeUTF("PlayerCount");
-                output.writeUTF(normalizedTarget);
-            });
+            sendPluginMessage(
+                    sender,
+                    output -> {
+                        output.writeUTF("PlayerCount");
+                        output.writeUTF(normalizedTarget);
+                    }
+            );
         } catch (IOException ignored) {
             // Keep the previous cached value and fall back to local online count.
         }

@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+
 @InjectComponent
 public final class NpcConfigurationMapper {
     private final PluginLogger logger;
@@ -69,12 +70,13 @@ public final class NpcConfigurationMapper {
         }
 
         return Optional.of(new StoredNpc(
-                name,
-                displayLines,
-                location,
-                trimToNull(npcSection.getString("skin")),
-                sanitizeCommands(key, npcSection)
-        ));
+                        name,
+                        displayLines,
+                        location,
+                        trimToNull(npcSection.getString("skin")),
+                        sanitizeCommands(key, npcSection)
+        )
+        );
     }
 
     private List<String> sanitizeDisplayLines(String key, ConfigurationSection npcSection) {
@@ -109,7 +111,11 @@ public final class NpcConfigurationMapper {
         return commands;
     }
 
-    private void writeLocation(ConfigurationSection npcsSection, String basePath, Location location) {
+    private void writeLocation(
+            ConfigurationSection npcsSection,
+            String basePath,
+            Location location
+    ) {
         npcsSection.set(basePath + ".world", location.getWorld().getName());
         npcsSection.set(basePath + ".x", location.getX());
         npcsSection.set(basePath + ".y", location.getY());
@@ -123,12 +129,14 @@ public final class NpcConfigurationMapper {
             warn(key, "location section is missing");
             return null;
         }
-        if (!locationSection.contains("world") || !locationSection.contains("x") || !locationSection.contains("y") || !locationSection.contains("z")) {
+        if (!locationSection.contains("world") || !locationSection.contains("x") || !locationSection.contains("y") ||
+                !locationSection.contains("z")) {
             warn(key, "location is missing world/x/y/z");
             return null;
         }
 
-        World world = WorldResolver.resolveRequiredWorld(locationSection.getString("world"), detail -> warn(key, detail));
+        World world =
+                WorldResolver.resolveRequiredWorld(locationSection.getString("world"), detail -> warn(key, detail));
         if (world == null) {
             return null;
         }

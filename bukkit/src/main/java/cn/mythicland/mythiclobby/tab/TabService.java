@@ -13,6 +13,7 @@ import org.bukkit.scheduler.BukkitTask;
 
 import java.util.ArrayList;
 import java.util.List;
+
 @InjectComponent
 public final class TabService {
     private final JavaPlugin plugin;
@@ -75,11 +76,15 @@ public final class TabService {
 
         refreshPlayer(player);
         // Joining players can receive a later vanilla tab reset, so we re-apply shortly after login.
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (player.isOnline()) {
-                refreshPlayer(player);
-            }
-        }, 2L);
+        Bukkit.getScheduler().runTaskLater(
+                plugin,
+                () -> {
+                    if (player.isOnline()) {
+                        refreshPlayer(player);
+                    }
+                },
+                2L
+        );
     }
 
     public void handleQuit(Player player) {
@@ -150,7 +155,9 @@ public final class TabService {
             if (truncated.endsWith("\u00A7")) {
                 truncated = truncated.substring(0, truncated.length() - 1);
             }
-            logger.warning("tab.yml: player list name for " + player.getName() + " is too long, truncating to 16 characters.");
+            logger.warning(
+                    "tab.yml: player list name for " + player.getName() + " is too long, truncating to 16 characters."
+            );
             player.setPlayerListName(truncated);
         }
     }
@@ -180,8 +187,12 @@ public final class TabService {
             updateIntervalTicks = TabSettings.DEFAULT_UPDATE_INTERVAL_TICKS;
         }
 
-        List<String> header = readStringList(yaml, TabConfigKey.HEADER, "tab.yml: header must be a list, falling back to an empty list.");
-        List<String> footer = readStringList(yaml, TabConfigKey.FOOTER, "tab.yml: footer must be a list, falling back to an empty list.");
+        List<String> header = readStringList(yaml, TabConfigKey.HEADER,
+                "tab.yml: header must be a list, falling back to an empty list."
+        );
+        List<String> footer = readStringList(yaml, TabConfigKey.FOOTER,
+                "tab.yml: footer must be a list, falling back to an empty list."
+        );
 
         String prefix = yaml.getString(TabConfigKey.NAME_FORMAT_PREFIX.getPath(), "");
         if (prefix == null) {

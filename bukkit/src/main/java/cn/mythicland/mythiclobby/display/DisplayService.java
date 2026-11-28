@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
+
 @InjectComponent
 public final class DisplayService {
     private static final String TEAM_PREFIX = "mld-";
@@ -241,12 +242,13 @@ public final class DisplayService {
         }
 
         logger.warning(String.format(
-                Locale.ROOT,
-                "display.yml: %s for player %s exceeds %d characters after rendering, truncating.",
-                kind,
-                playerName,
-                DisplaySettings.TEAM_TEXT_LIMIT
-        ));
+                        Locale.ROOT,
+                        "display.yml: %s for player %s exceeds %d characters after rendering, truncating.",
+                        kind,
+                        playerName,
+                        DisplaySettings.TEAM_TEXT_LIMIT
+        )
+        );
         return truncated;
     }
 

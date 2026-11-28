@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+
 @InjectComponent
 public final class HologramConfigurationMapper {
     private final PluginLogger logger;
@@ -72,7 +73,11 @@ public final class HologramConfigurationMapper {
         return sanitizeStringList(key, hologramSection, "display", "display must be a list", Collections.emptyList());
     }
 
-    private void writeLocation(ConfigurationSection hologramsSection, String basePath, Location location) {
+    private void writeLocation(
+            ConfigurationSection hologramsSection,
+            String basePath,
+            Location location
+    ) {
         writeLocationValue(hologramsSection, basePath, "world", location.getWorld().getName());
         writeLocationValue(hologramsSection, basePath, "x", location.getX());
         writeLocationValue(hologramsSection, basePath, "y", location.getY());
@@ -124,7 +129,12 @@ public final class HologramConfigurationMapper {
         return sanitizedValues;
     }
 
-    private void writeLocationValue(ConfigurationSection section, String basePath, String key, Object value) {
+    private void writeLocationValue(
+            ConfigurationSection section,
+            String basePath,
+            String key,
+            Object value
+    ) {
         section.set(basePath + "." + key, value);
     }
 

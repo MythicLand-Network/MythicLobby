@@ -58,6 +58,7 @@ public final class ScoreboardRenderer {
 
         return renderedLines;
     }
+
     private String makeUnique(String line, int duplicateCount) {
         if (duplicateCount <= 0) {
             return line;

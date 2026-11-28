@@ -10,7 +10,9 @@ import cn.mythicland.mythiclobby.hologram.HologramService;
 import cn.mythicland.mythiclobby.message.MessageService;
 import cn.mythicland.mythiclobby.util.CommandHelpTheme;
 import cn.mythicland.mythiclobby.util.NpcDisplayParser;
+
 import java.util.List;
+
 import org.bukkit.entity.Player;
 
 @InjectComponent
@@ -40,7 +42,9 @@ public final class HologramCommand extends AbstractCommand {
     private void executeCreate(CommandContext context) {
         Player player = CommandPlayers.require(context);
         if (player == null) return;
-        this.create(player, context.argument(0), String.join(" ", context.arguments().subList(1, context.argumentCount())));
+        this.create(player, context.argument(0),
+                String.join(" ", context.arguments().subList(1, context.argumentCount()))
+        );
     }
 
     @CommandRoute(

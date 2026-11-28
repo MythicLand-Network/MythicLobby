@@ -43,7 +43,9 @@ public final class LobbyItemListener implements Listener {
         }
 
         event.setCancelled(true);
-        lobbyItemService.handleRightClick(event.getPlayer(), event.getPlayer().getInventory().getHeldItemSlot(), itemStack);
+        lobbyItemService.handleRightClick(event.getPlayer(), event.getPlayer().getInventory().getHeldItemSlot(),
+                itemStack
+        );
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)

@@ -86,28 +86,36 @@ public final class LobbyProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
-        if (lobbyProtectionService.shouldProtect(event.getPlayer(), LobbyProtectionService.ProtectionFlag.BLOCK_BREAK)) {
+        if (lobbyProtectionService.shouldProtect(event.getPlayer(),
+                LobbyProtectionService.ProtectionFlag.BLOCK_BREAK
+        )) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBlockPlace(BlockPlaceEvent event) {
-        if (lobbyProtectionService.shouldProtect(event.getPlayer(), LobbyProtectionService.ProtectionFlag.BLOCK_PLACE)) {
+        if (lobbyProtectionService.shouldProtect(event.getPlayer(),
+                LobbyProtectionService.ProtectionFlag.BLOCK_PLACE
+        )) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBucketFill(PlayerBucketFillEvent event) {
-        if (lobbyProtectionService.shouldProtect(event.getPlayer(), LobbyProtectionService.ProtectionFlag.BUCKET_FILL)) {
+        if (lobbyProtectionService.shouldProtect(event.getPlayer(),
+                LobbyProtectionService.ProtectionFlag.BUCKET_FILL
+        )) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBucketEmpty(PlayerBucketEmptyEvent event) {
-        if (lobbyProtectionService.shouldProtect(event.getPlayer(), LobbyProtectionService.ProtectionFlag.BUCKET_EMPTY)) {
+        if (lobbyProtectionService.shouldProtect(event.getPlayer(),
+                LobbyProtectionService.ProtectionFlag.BUCKET_EMPTY
+        )) {
             event.setCancelled(true);
         }
     }
@@ -118,7 +126,9 @@ public final class LobbyProtectionListener implements Listener {
         if (action != Action.RIGHT_CLICK_BLOCK && action != Action.PHYSICAL) {
             return;
         }
-        if (lobbyProtectionService.shouldProtect(event.getPlayer(), LobbyProtectionService.ProtectionFlag.BLOCK_INTERACT)) {
+        if (lobbyProtectionService.shouldProtect(event.getPlayer(),
+                LobbyProtectionService.ProtectionFlag.BLOCK_INTERACT
+        )) {
             event.setCancelled(true);
         }
     }
@@ -132,7 +142,9 @@ public final class LobbyProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPickup(PlayerPickupItemEvent event) {
-        if (lobbyProtectionService.shouldProtect(event.getPlayer(), LobbyProtectionService.ProtectionFlag.ITEM_PICKUP)) {
+        if (lobbyProtectionService.shouldProtect(event.getPlayer(),
+                LobbyProtectionService.ProtectionFlag.ITEM_PICKUP
+        )) {
             event.setCancelled(true);
         }
     }
@@ -143,7 +155,9 @@ public final class LobbyProtectionListener implements Listener {
             return;
         }
         if (event.getClick() == ClickType.NUMBER_KEY
-                && lobbyProtectionService.shouldProtect(player, LobbyProtectionService.ProtectionFlag.INVENTORY_NUMBER_KEY)) {
+                && lobbyProtectionService.shouldProtect(player,
+                LobbyProtectionService.ProtectionFlag.INVENTORY_NUMBER_KEY
+                )) {
             event.setCancelled(true);
             return;
         }
@@ -189,7 +203,9 @@ public final class LobbyProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onConsume(PlayerItemConsumeEvent event) {
-        if (lobbyProtectionService.shouldProtect(event.getPlayer(), LobbyProtectionService.ProtectionFlag.CONSUME_ITEMS)) {
+        if (lobbyProtectionService.shouldProtect(event.getPlayer(),
+                LobbyProtectionService.ProtectionFlag.CONSUME_ITEMS
+        )) {
             event.setCancelled(true);
         }
     }
@@ -218,7 +234,8 @@ public final class LobbyProtectionListener implements Listener {
         }
 
         EntityDamageEvent.DamageCause cause = event.getCause();
-        if (isFireDamage(cause) && lobbyProtectionService.shouldProtect(player, LobbyProtectionService.ProtectionFlag.FIRE_DAMAGE)) {
+        if (isFireDamage(cause) &&
+                lobbyProtectionService.shouldProtect(player, LobbyProtectionService.ProtectionFlag.FIRE_DAMAGE)) {
             event.setCancelled(true);
             player.setFireTicks(0);
             return;
@@ -234,7 +251,8 @@ public final class LobbyProtectionListener implements Listener {
             return;
         }
         if (isExplosionDamage(cause)
-                && lobbyProtectionService.shouldProtect(player, LobbyProtectionService.ProtectionFlag.EXPLOSION_DAMAGE)) {
+                &&
+                lobbyProtectionService.shouldProtect(player, LobbyProtectionService.ProtectionFlag.EXPLOSION_DAMAGE)) {
             event.setCancelled(true);
             return;
         }
@@ -243,7 +261,8 @@ public final class LobbyProtectionListener implements Listener {
         }
         Entity damager = byEntityEvent.getDamager();
         if (damager instanceof Projectile
-                && lobbyProtectionService.shouldProtect(player, LobbyProtectionService.ProtectionFlag.PROJECTILE_DAMAGE)) {
+                &&
+                lobbyProtectionService.shouldProtect(player, LobbyProtectionService.ProtectionFlag.PROJECTILE_DAMAGE)) {
             event.setCancelled(true);
             return;
         }
@@ -261,35 +280,45 @@ public final class LobbyProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onWeatherChange(WeatherChangeEvent event) {
-        if (lobbyProtectionService.shouldApplyWorldRule(event.getWorld(), LobbyProtectionService.WorldRuleFlag.DISABLE_WEATHER_CHANGE)) {
+        if (lobbyProtectionService.shouldApplyWorldRule(event.getWorld(),
+                LobbyProtectionService.WorldRuleFlag.DISABLE_WEATHER_CHANGE
+        )) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onCreatureSpawn(CreatureSpawnEvent event) {
-        if (lobbyProtectionService.shouldApplyWorldRule(event.getLocation().getWorld(), LobbyProtectionService.WorldRuleFlag.DISABLE_MOB_SPAWN)) {
+        if (lobbyProtectionService.shouldApplyWorldRule(event.getLocation().getWorld(),
+                LobbyProtectionService.WorldRuleFlag.DISABLE_MOB_SPAWN
+        )) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onItemSpawn(ItemSpawnEvent event) {
-        if (lobbyProtectionService.shouldApplyWorldRule(event.getLocation().getWorld(), LobbyProtectionService.WorldRuleFlag.DISABLE_ITEM_SPAWN)) {
+        if (lobbyProtectionService.shouldApplyWorldRule(event.getLocation().getWorld(),
+                LobbyProtectionService.WorldRuleFlag.DISABLE_ITEM_SPAWN
+        )) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onLeavesDecay(LeavesDecayEvent event) {
-        if (lobbyProtectionService.shouldApplyWorldRule(event.getBlock().getWorld(), LobbyProtectionService.WorldRuleFlag.DISABLE_LEAVES_DECAY)) {
+        if (lobbyProtectionService.shouldApplyWorldRule(event.getBlock().getWorld(),
+                LobbyProtectionService.WorldRuleFlag.DISABLE_LEAVES_DECAY
+        )) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onBlockExplode(BlockExplodeEvent event) {
-        if (lobbyProtectionService.shouldApplyWorldRule(event.getBlock().getWorld(), LobbyProtectionService.WorldRuleFlag.DISABLE_BLOCK_EXPLODE)) {
+        if (lobbyProtectionService.shouldApplyWorldRule(event.getBlock().getWorld(),
+                LobbyProtectionService.WorldRuleFlag.DISABLE_BLOCK_EXPLODE
+        )) {
             event.setCancelled(true);
             event.blockList().clear();
         }
@@ -297,7 +326,9 @@ public final class LobbyProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onEntityExplode(EntityExplodeEvent event) {
-        if (lobbyProtectionService.shouldApplyWorldRule(event.getLocation().getWorld(), LobbyProtectionService.WorldRuleFlag.DISABLE_ENTITY_EXPLODE)) {
+        if (lobbyProtectionService.shouldApplyWorldRule(event.getLocation().getWorld(),
+                LobbyProtectionService.WorldRuleFlag.DISABLE_ENTITY_EXPLODE
+        )) {
             event.setCancelled(true);
             event.blockList().clear();
         }

@@ -19,6 +19,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+
 @InjectComponent
 public final class LobbyProtectionService {
     private static final double SAME_LOCATION_THRESHOLD = 0.0001D;
@@ -108,18 +109,21 @@ public final class LobbyProtectionService {
             return;
         }
 
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            if (!player.isOnline()) {
-                return;
-            }
+        Bukkit.getScheduler().runTask(
+                plugin,
+                () -> {
+                    if (!player.isOnline()) {
+                        return;
+                    }
 
-            if (settings.spawn().enabled() && settings.spawn().teleportOnJoin()) {
-                teleportToSpawn(player, Trigger.JOIN, true);
-                return;
-            }
+                    if (settings.spawn().enabled() && settings.spawn().teleportOnJoin()) {
+                        teleportToSpawn(player, Trigger.JOIN, true);
+                        return;
+                    }
 
-            applyStateForTrigger(player, Trigger.JOIN);
-        });
+                    applyStateForTrigger(player, Trigger.JOIN);
+                }
+        );
     }
 
     public Location getRespawnLocation(Player player) {
@@ -138,12 +142,15 @@ public final class LobbyProtectionService {
             return;
         }
 
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            if (!player.isOnline()) {
-                return;
-            }
-            applyStateForTrigger(player, Trigger.RESPAWN);
-        });
+        Bukkit.getScheduler().runTask(
+                plugin,
+                () -> {
+                    if (!player.isOnline()) {
+                        return;
+                    }
+                    applyStateForTrigger(player, Trigger.RESPAWN);
+                }
+        );
     }
 
     public void handleWorldChange(Player player) {
@@ -151,18 +158,21 @@ public final class LobbyProtectionService {
             return;
         }
 
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            if (!player.isOnline() || !isLobbyWorld(player.getWorld())) {
-                return;
-            }
+        Bukkit.getScheduler().runTask(
+                plugin,
+                () -> {
+                    if (!player.isOnline() || !isLobbyWorld(player.getWorld())) {
+                        return;
+                    }
 
-            if (settings.spawn().enabled() && settings.spawn().teleportOnReturnToLobby()) {
-                teleportToSpawn(player, Trigger.WORLD_CHANGE, true);
-                return;
-            }
+                    if (settings.spawn().enabled() && settings.spawn().teleportOnReturnToLobby()) {
+                        teleportToSpawn(player, Trigger.WORLD_CHANGE, true);
+                        return;
+                    }
 
-            applyStateForTrigger(player, Trigger.WORLD_CHANGE);
-        });
+                    applyStateForTrigger(player, Trigger.WORLD_CHANGE);
+                }
+        );
     }
 
     public TeleportResult teleportPlayerToSpawn(Player player) {
@@ -277,14 +287,19 @@ public final class LobbyProtectionService {
             return;
         }
 
-        timeLockTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-            for (String worldName : settings.lobbyWorlds()) {
-                World world = Bukkit.getWorld(worldName);
-                if (world != null) {
-                    world.setTime(settings.worldRules().lockedTime());
-                }
-            }
-        }, 1L, 20L);
+        timeLockTask = Bukkit.getScheduler().runTaskTimer(
+                plugin,
+                () -> {
+                    for (String worldName : settings.lobbyWorlds()) {
+                        World world = Bukkit.getWorld(worldName);
+                        if (world != null) {
+                            world.setTime(settings.worldRules().lockedTime());
+                        }
+                    }
+                },
+                1L,
+                20L
+        );
     }
 
     private void cancelTimeLockTask() {

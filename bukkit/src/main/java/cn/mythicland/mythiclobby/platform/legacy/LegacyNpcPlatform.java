@@ -26,12 +26,15 @@ public final class LegacyNpcPlatform implements NpcPlatform, ManagedLifecycle {
 
     @Override
     public Object spawn(Location location, List<String> displayLines, SkinData skin) {
-        return npcLib.createPacketNpc(location, options -> {
-            options.text(displayLines);
-            if (skin != null) {
-                options.skin(new Skin(skin.value(), skin.signature()));
-            }
-        });
+        return npcLib.createPacketNpc(
+                location,
+                options -> {
+                    options.text(displayLines);
+                    if (skin != null) {
+                        options.skin(new Skin(skin.value(), skin.signature()));
+                    }
+                }
+        );
     }
 
     @Override

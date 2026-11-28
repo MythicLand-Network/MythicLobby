@@ -7,11 +7,13 @@ import cn.mythicland.mythiclobby.gui.menu.MenuRenderer;
 import cn.mythicland.mythiclobby.gui.model.MenuCommand;
 import cn.mythicland.mythiclobby.gui.model.MenuItemEnchantment;
 import cn.mythicland.mythiclobby.gui.model.MenuSound;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;

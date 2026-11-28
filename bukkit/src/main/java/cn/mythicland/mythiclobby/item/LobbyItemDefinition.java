@@ -7,8 +7,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public record LobbyItemDefinition(
-        String id, int slot, Material material, short data, int amount, String name,
-        List<String> lore, List<LobbyItemEnchantment> enchantments, boolean hideAllFlags,
+        String id,
+        int slot,
+        Material material,
+        short data,
+        int amount,
+        String name,
+        List<String> lore,
+        List<LobbyItemEnchantment> enchantments,
+        boolean hideAllFlags,
         List<MenuCommand> commands
 ) {
     public LobbyItemDefinition(

@@ -28,7 +28,8 @@ public final class MenuRenderer {
     }
 
     public ItemStack renderItem(Player player, MenuButton button) {
-        ItemStack itemStack = MaterialCompat.createItemStack(button.getMaterial(), button.getAmount(), button.getData());
+        ItemStack itemStack =
+                MaterialCompat.createItemStack(button.getMaterial(), button.getAmount(), button.getData());
         ItemMeta itemMeta = itemStack.getItemMeta();
         if (itemMeta != null) {
             if (button.getName() != null) {

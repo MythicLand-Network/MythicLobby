@@ -16,12 +16,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
 
-@Plugin(
-        id = "mythiclobby",
-        name = "MythicLobbyVelocity",
-        version = "1.0.0",
-        authors = {"ShanguanLinG"}
-)
+@Plugin(id = "mythiclobby", name = "MythicLobbyVelocity", version = "1.0.0", authors = {"ShanguanLinG"})
 public final class MythicLobbyVelocity {
     private final ProxyServer proxyServer;
     private final Logger logger;

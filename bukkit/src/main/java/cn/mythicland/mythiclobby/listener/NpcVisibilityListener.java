@@ -24,9 +24,12 @@ public class NpcVisibilityListener implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            if (!player.isOnline()) return;
-            npcManager.showAllToPlayer(player);
-        });
+        Bukkit.getScheduler().runTask(
+                plugin,
+                () -> {
+                    if (!player.isOnline()) return;
+                    npcManager.showAllToPlayer(player);
+                }
+        );
     }
 }

@@ -11,7 +11,9 @@ import cn.mythicland.mythiclobby.npc.ManagedNpc;
 import cn.mythicland.mythiclobby.npc.NpcManager;
 import cn.mythicland.mythiclobby.util.CommandHelpTheme;
 import cn.mythicland.mythiclobby.util.NpcDisplayParser;
+
 import java.util.List;
+
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
@@ -32,7 +34,13 @@ public class NpcCommand extends AbstractCommand {
         if (player != null) this.info(player);
     }
 
-    @CommandRoute(path = {"mlbnpc", "create"}, permission = "mythiclobby.npc.create", usages = "/mlbnpc create <display>", minArguments = 1, maxArguments = Integer.MAX_VALUE)
+    @CommandRoute(
+            path = {"mlbnpc", "create"},
+            permission = "mythiclobby.npc.create",
+            usages = "/mlbnpc create <display>",
+            minArguments = 1,
+            maxArguments = Integer.MAX_VALUE
+    )
     private void executeCreate(CommandContext context) {
         Player player = CommandPlayers.require(context);
         if (player != null) this.create(player, String.join(" ", context.arguments()));
@@ -44,7 +52,13 @@ public class NpcCommand extends AbstractCommand {
         if (player != null) this.remove(player);
     }
 
-    @CommandRoute(path = {"mlbnpc", "sel"}, permission = "mythiclobby.npc.select", usages = "/mlbnpc sel [name]", minArguments = 0, maxArguments = 1)
+    @CommandRoute(
+            path = {"mlbnpc", "sel"},
+            permission = "mythiclobby.npc.select",
+            usages = "/mlbnpc sel [name]",
+            minArguments = 0,
+            maxArguments = 1
+    )
     private void executeSelect(CommandContext context) {
         Player player = CommandPlayers.require(context);
         if (player != null) this.selectInSight(player, context.optionalArgument(0));
@@ -56,13 +70,25 @@ public class NpcCommand extends AbstractCommand {
         if (player != null) this.tph(player);
     }
 
-    @CommandRoute(path = {"mlbnpc", "cmd", "add"}, permission = "mythiclobby.npc.cmd", usages = "/mlbnpc cmd add <command>", minArguments = 1, maxArguments = Integer.MAX_VALUE)
+    @CommandRoute(
+            path = {"mlbnpc", "cmd", "add"},
+            permission = "mythiclobby.npc.cmd",
+            usages = "/mlbnpc cmd add <command>",
+            minArguments = 1,
+            maxArguments = Integer.MAX_VALUE
+    )
     private void executeAddCommand(CommandContext context) {
         Player player = CommandPlayers.require(context);
         if (player != null) this.addCommand(player, String.join(" ", context.arguments()));
     }
 
-    @CommandRoute(path = {"mlbnpc", "cmd", "remove"}, permission = "mythiclobby.npc.cmd", usages = "/mlbnpc cmd remove <index>", minArguments = 1, maxArguments = 1)
+    @CommandRoute(
+            path = {"mlbnpc", "cmd", "remove"},
+            permission = "mythiclobby.npc.cmd",
+            usages = "/mlbnpc cmd remove <index>",
+            minArguments = 1,
+            maxArguments = 1
+    )
     private void executeRemoveCommand(CommandContext context) {
         Player player = CommandPlayers.require(context);
         if (player == null) return;
@@ -148,7 +174,9 @@ public class NpcCommand extends AbstractCommand {
             return;
         }
         npcManager.addCommand(player, command);
-        messageService.send(player, MessageKey.NPC_CMD_ADD_SUCCESS, selectedNpc.getStoredNpc().getDisplayName(), command);
+        messageService.send(player, MessageKey.NPC_CMD_ADD_SUCCESS, selectedNpc.getStoredNpc().getDisplayName(),
+                command
+        );
     }
 
     public void removeCommand(Player player, int index) {
@@ -160,7 +188,9 @@ public class NpcCommand extends AbstractCommand {
             messageService.send(player, MessageKey.NPC_CMD_REMOVE_OUT_OF_RANGE);
             return;
         }
-        messageService.send(player, MessageKey.NPC_CMD_REMOVE_SUCCESS, selectedNpc.getStoredNpc().getDisplayName(), index);
+        messageService.send(player, MessageKey.NPC_CMD_REMOVE_SUCCESS, selectedNpc.getStoredNpc().getDisplayName(),
+                index
+        );
     }
 
     public void listCommands(Player player) {
@@ -187,7 +217,9 @@ public class NpcCommand extends AbstractCommand {
             return;
         }
         int removed = npcManager.clearCommands(player);
-        messageService.send(player, MessageKey.NPC_CMD_CLEAR_SUCCESS, selectedNpc.getStoredNpc().getDisplayName(), removed);
+        messageService.send(player, MessageKey.NPC_CMD_CLEAR_SUCCESS, selectedNpc.getStoredNpc().getDisplayName(),
+                removed
+        );
     }
 
     private ManagedNpc requireSelectedNpc(Player player) {

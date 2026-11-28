@@ -81,7 +81,12 @@ public final class NpcManager implements ManagedLifecycle {
         return createNpc(generateNpcId(), displayLines, location, creator);
     }
 
-    public boolean createNpc(String npcName, List<String> displayLines, Location location, Player creator) {
+    public boolean createNpc(
+            String npcName,
+            List<String> displayLines,
+            Location location,
+            Player creator
+    ) {
         if (registry.containsName(npcName)) {
             return false;
         }
@@ -117,7 +122,8 @@ public final class NpcManager implements ManagedLifecycle {
 
         repository.delete(removedNpc.getStoredNpc().getName());
         selectedNpcByPlayer.entrySet().removeIf(entry -> NpcNames.normalize(entry.getValue())
-                .equals(NpcNames.normalize(npcName)));
+                .equals(NpcNames.normalize(npcName))
+        );
         return true;
     }
 

@@ -6,10 +6,12 @@ import cn.mythicland.framework.component.ComponentResolver;
 import cn.mythicland.framework.component.InjectComponent;
 import cn.mythicland.mythiclobby.log.PluginLogger;
 import cn.mythicland.npclib.api.skin.MojangSkinService;
+
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+
 import org.bukkit.plugin.java.JavaPlugin;
 import org.junit.jupiter.api.Test;
 import org.reflections.Reflections;

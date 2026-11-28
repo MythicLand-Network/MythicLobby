@@ -8,7 +8,12 @@ import java.util.List;
 public interface HologramPlatform {
     Object spawn(Player viewer, Location baseLocation, List<String> renderedLines);
 
-    void update(Player viewer, Object viewerState, Location baseLocation, List<String> renderedLines);
+    void update(
+            Player viewer,
+            Object viewerState,
+            Location baseLocation,
+            List<String> renderedLines
+    );
 
     void destroy(Player viewer, Object viewerState);
 

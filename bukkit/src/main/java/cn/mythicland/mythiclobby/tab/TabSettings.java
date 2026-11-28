@@ -8,7 +8,8 @@ public record TabSettings(
         int updateIntervalTicks,
         List<String> header,
         List<String> footer,
-        String prefix, String suffix
+        String prefix,
+        String suffix
 ) {
     public static final int DEFAULT_UPDATE_INTERVAL_TICKS = 20;
 

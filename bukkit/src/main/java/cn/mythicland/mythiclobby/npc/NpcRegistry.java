@@ -122,7 +122,8 @@ public final class NpcRegistry {
 
         for (ManagedNpc managedNpc : npcsByName.values()) {
             Location npcLocation = npcPlatform.getLocation(managedNpc.getRuntimeNpc());
-            if (npcLocation == null || npcLocation.getWorld() == null || !npcLocation.getWorld().equals(player.getWorld())) {
+            if (npcLocation == null || npcLocation.getWorld() == null ||
+                    !npcLocation.getWorld().equals(player.getWorld())) {
                 continue;
             }
 
@@ -280,12 +281,13 @@ public final class NpcRegistry {
         Object runtimeNpc = managedNpc.getRuntimeNpc();
         UUID expectedNpcId = npcPlatform.getUniqueId(runtimeNpc);
         skinService.fetchSkin(skinPlayerName).thenAccept(skin -> updateSkin(
-                expectedNpcId,
-                runtimeNpc,
-                managedNpc,
-                skinPlayerName,
-                skin
-        ));
+                        expectedNpcId,
+                        runtimeNpc,
+                        managedNpc,
+                        skinPlayerName,
+                        skin
+        )
+        );
     }
 
     private void updateSkin(
@@ -298,17 +300,21 @@ public final class NpcRegistry {
         if (skin == null) {
             if (skinService.isActive()) {
                 logger.warning("Failed to fetch Mojang skin for NPC " + managedNpc.getStoredNpc().getName()
-                        + " with source player " + skinPlayerName);
+                        + " with source player " + skinPlayerName
+                );
             }
             return;
         }
 
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            ManagedNpc currentNpc = npcsByUniqueId.get(expectedNpcId);
-            if (currentNpc == null || currentNpc.getRuntimeNpc() != runtimeNpc) return;
-            if (!skinService.isActive()) return;
-            npcPlatform.updateSkin(runtimeNpc, skin);
-        });
+        Bukkit.getScheduler().runTask(
+                plugin,
+                () -> {
+                    ManagedNpc currentNpc = npcsByUniqueId.get(expectedNpcId);
+                    if (currentNpc == null || currentNpc.getRuntimeNpc() != runtimeNpc) return;
+                    if (!skinService.isActive()) return;
+                    npcPlatform.updateSkin(runtimeNpc, skin);
+                }
+        );
     }
 
     private void applyPlayerSkin(Player player) {

@@ -21,7 +21,8 @@ public final class LobbyItemRenderer {
     }
 
     public ItemStack renderItem(Player player, LobbyItemDefinition definition) {
-        ItemStack itemStack = MaterialCompat.createItemStack(definition.material(), definition.amount(), definition.data());
+        ItemStack itemStack =
+                MaterialCompat.createItemStack(definition.material(), definition.amount(), definition.data());
         ItemMeta itemMeta = itemStack.getItemMeta();
         if (itemMeta != null) {
             itemMeta.setDisplayName(renderText(player, definition.name()));

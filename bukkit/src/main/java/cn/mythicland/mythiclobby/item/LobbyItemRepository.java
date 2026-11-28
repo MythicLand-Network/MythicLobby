@@ -18,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+
 @InjectComponent
 public final class LobbyItemRepository {
     private static final String PLAYER_PREFIX = "[player]";
@@ -58,7 +59,11 @@ public final class LobbyItemRepository {
                 continue;
             }
             if (slots.containsKey(definition.slot())) {
-                warn(itemId, "uses duplicate slot " + definition.slot() + " already occupied by '" + slots.get(definition.slot()) + "'");
+                warn(
+                        itemId,
+                        "uses duplicate slot " + definition.slot() + " already occupied by '" +
+                                slots.get(definition.slot()) + "'"
+                );
                 continue;
             }
             slots.put(definition.slot(), itemId);
@@ -219,13 +224,19 @@ public final class LobbyItemRepository {
             return createCommand(itemId, command.substring(PLAYER_PREFIX.length()).trim(), MenuCommandExecutor.PLAYER);
         }
         if (lowerCase.startsWith(CONSOLE_PREFIX)) {
-            return createCommand(itemId, command.substring(CONSOLE_PREFIX.length()).trim(), MenuCommandExecutor.CONSOLE);
+            return createCommand(itemId, command.substring(CONSOLE_PREFIX.length()).trim(),
+                    MenuCommandExecutor.CONSOLE
+            );
         }
         if (lowerCase.startsWith(CONNECT_PREFIX)) {
-            return createCommand(itemId, command.substring(CONNECT_PREFIX.length()).trim(), MenuCommandExecutor.CONNECT);
+            return createCommand(itemId, command.substring(CONNECT_PREFIX.length()).trim(),
+                    MenuCommandExecutor.CONNECT
+            );
         }
         if (lowerCase.startsWith(MESSAGE_PREFIX)) {
-            return createCommand(itemId, command.substring(MESSAGE_PREFIX.length()).trim(), MenuCommandExecutor.MESSAGE);
+            return createCommand(itemId, command.substring(MESSAGE_PREFIX.length()).trim(),
+                    MenuCommandExecutor.MESSAGE
+            );
         }
 
         warn(itemId, "has command without prefix: " + command);

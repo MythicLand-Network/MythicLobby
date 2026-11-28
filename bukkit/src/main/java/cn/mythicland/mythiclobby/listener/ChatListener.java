@@ -3,7 +3,9 @@ package cn.mythicland.mythiclobby.listener;
 import cn.mythicland.framework.bukkit.component.ListenerComponent;
 import cn.mythicland.framework.component.InjectComponent;
 import cn.mythicland.mythiclobby.chat.ChatService;
+
 import java.util.concurrent.ExecutionException;
+
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;

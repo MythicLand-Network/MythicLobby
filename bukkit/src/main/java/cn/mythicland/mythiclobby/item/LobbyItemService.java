@@ -14,6 +14,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+
 @InjectComponent
 public final class LobbyItemService {
     private final JavaPlugin plugin;
@@ -120,10 +121,11 @@ public final class LobbyItemService {
             String renderedValue = renderCommandValue(player, commandDefinition);
             if (renderedValue.isEmpty()) {
                 logger.warning(String.format(
-                        Locale.ROOT,
-                        "items.yml: item '%s' produced an empty command after placeholder rendering",
-                        definition.id()
-                ));
+                                Locale.ROOT,
+                                "items.yml: item '%s' produced an empty command after placeholder rendering",
+                                definition.id()
+                )
+                );
                 continue;
             }
 

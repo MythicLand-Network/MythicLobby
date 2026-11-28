@@ -39,11 +39,14 @@ public final class SkinService implements ManagedLifecycle {
         SkinData cachedSkin = skinCacheByPlayer.get(cacheKey);
         if (cachedSkin != null) return CompletableFuture.completedFuture(cachedSkin);
 
-        return inFlightRequests.computeIfAbsent(cacheKey, ignored -> {
-            CompletableFuture<SkinData> future = new CompletableFuture<>();
-            asyncExecutor.execute(() -> loadSkin(playerName, cacheKey, future));
-            return future;
-        });
+        return inFlightRequests.computeIfAbsent(
+                cacheKey,
+                ignored -> {
+                    CompletableFuture<SkinData> future = new CompletableFuture<>();
+                    asyncExecutor.execute(() -> loadSkin(playerName, cacheKey, future));
+                    return future;
+                }
+        );
     }
 
     public void cacheSkin(String playerName, SkinData skin) {
@@ -62,7 +65,11 @@ public final class SkinService implements ManagedLifecycle {
         skinCacheByPlayer.clear();
     }
 
-    private void loadSkin(String playerName, String cacheKey, CompletableFuture<SkinData> future) {
+    private void loadSkin(
+            String playerName,
+            String cacheKey,
+            CompletableFuture<SkinData> future
+    ) {
         try {
             SkinData skin = skinFetcher.fetchSkin(playerName);
             if (skin != null && active.get()) {
@@ -71,11 +78,12 @@ public final class SkinService implements ManagedLifecycle {
             future.complete(active.get() ? skin : null);
         } catch (IOException exception) {
             logger.warning(String.format(
-                    Locale.ROOT,
-                    "Failed to fetch Mojang skin for player %s: %s",
-                    playerName,
-                    exception.getMessage()
-            ));
+                            Locale.ROOT,
+                            "Failed to fetch Mojang skin for player %s: %s",
+                            playerName,
+                            exception.getMessage()
+            )
+            );
             future.complete(null);
         } finally {
             inFlightRequests.remove(cacheKey, future);

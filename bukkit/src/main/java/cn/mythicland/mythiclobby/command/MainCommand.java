@@ -20,7 +20,11 @@ public class MainCommand extends AbstractCommand {
     private final LobbyProtectionService lobbyProtectionService;
     private final MessageService messageService;
 
-    public MainCommand(PluginReloader pluginReloader, LobbyProtectionService lobbyProtectionService, MessageService messageService) {
+    public MainCommand(
+            PluginReloader pluginReloader,
+            LobbyProtectionService lobbyProtectionService,
+            MessageService messageService
+    ) {
         this.pluginReloader = pluginReloader;
         this.lobbyProtectionService = lobbyProtectionService;
         this.messageService = messageService;
@@ -38,11 +42,7 @@ public class MainCommand extends AbstractCommand {
         if (player != null) this.info(player);
     }
 
-    @CommandRoute(
-            path = {"mythiclobby", "reload"},
-            permission = "mythiclobby.reload",
-            usages = "/mythiclobby reload"
-    )
+    @CommandRoute(path = {"mythiclobby", "reload"}, permission = "mythiclobby.reload", usages = "/mythiclobby reload")
     private void executeReload(CommandContext context) {
         this.reload(context.sender());
     }

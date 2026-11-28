@@ -35,13 +35,20 @@ public final class LegacyHologramPlatform implements HologramPlatform {
     }
 
     @Override
-    public void update(Player viewer, Object viewerState, Location baseLocation, List<String> renderedLines) {
+    public void update(
+            Player viewer,
+            Object viewerState,
+            Location baseLocation,
+            List<String> renderedLines
+    ) {
         LegacyViewerState state = (LegacyViewerState) viewerState;
         for (int i = 0; i < state.lines.size(); i++) {
             LegacyLineState lineState = state.lines.get(i);
             Location lineLocation = getLineLocation(baseLocation, i);
             if (!sameLocation(lineState.location, lineLocation)) {
-                lineState.armorStand.setLocation(lineLocation.getX(), lineLocation.getY(), lineLocation.getZ(), lineLocation.getYaw(), lineLocation.getPitch());
+                lineState.armorStand.setLocation(lineLocation.getX(), lineLocation.getY(), lineLocation.getZ(),
+                        lineLocation.getYaw(), lineLocation.getPitch()
+                );
                 sendPacket(viewer, new PacketPlayOutEntityTeleport(lineState.armorStand));
                 lineState.location = lineLocation.clone();
             }
@@ -49,7 +56,12 @@ public final class LegacyHologramPlatform implements HologramPlatform {
             String renderedLine = renderedLines.get(i);
             if (!Objects.equals(lineState.renderedLine, renderedLine)) {
                 lineState.armorStand.setCustomName(renderedLine);
-                sendPacket(viewer, new PacketPlayOutEntityMetadata(lineState.armorStand.getId(), lineState.armorStand.getDataWatcher(), true));
+                sendPacket(
+                        viewer,
+                        new PacketPlayOutEntityMetadata(lineState.armorStand.getId(),
+                                lineState.armorStand.getDataWatcher(), true
+                        )
+                );
                 lineState.renderedLine = renderedLine;
             }
         }
@@ -73,7 +85,9 @@ public final class LegacyHologramPlatform implements HologramPlatform {
     private EntityArmorStand createArmorStand(Location location, String renderedLine) {
         WorldServer world = ((CraftWorld) location.getWorld()).getHandle();
         EntityArmorStand armorStand = new EntityArmorStand(world, location.getX(), location.getY(), location.getZ());
-        armorStand.setLocation(location.getX(), location.getY(), location.getZ(), location.getYaw(), location.getPitch());
+        armorStand.setLocation(location.getX(), location.getY(), location.getZ(), location.getYaw(),
+                location.getPitch()
+        );
         armorStand.setInvisible(true);
         armorStand.setGravity(false);
         armorStand.setSmall(true);

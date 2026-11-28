@@ -11,12 +11,14 @@ import cn.mythicland.mythiclobby.gui.model.MenuCommand;
 import cn.mythicland.mythiclobby.gui.model.MenuItemEnchantment;
 import cn.mythicland.mythiclobby.gui.model.MenuSound;
 import cn.mythicland.mythiclobby.log.PluginLogger;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
@@ -223,7 +225,11 @@ public final class MenuRepository {
         return rows * 9;
     }
 
-    private List<String> readLore(String menuId, String itemId, ConfigurationSection itemSection) {
+    private List<String> readLore(
+            String menuId,
+            String itemId,
+            ConfigurationSection itemSection
+    ) {
         if (itemSection.contains("lore") && !itemSection.isList("lore")) {
             warn(menuId, "item '" + itemId + "' lore must be a list");
             return Collections.emptyList();
@@ -236,7 +242,12 @@ public final class MenuRepository {
         return lore;
     }
 
-    private Integer parseAmount(String menuId, String itemId, ConfigurationSection itemSection, Material material) {
+    private Integer parseAmount(
+            String menuId,
+            String itemId,
+            ConfigurationSection itemSection,
+            Material material
+    ) {
         if (!itemSection.contains("amount")) {
             return null;
         }
@@ -249,7 +260,11 @@ public final class MenuRepository {
         return amount;
     }
 
-    private List<MenuItemEnchantment> readEnchantments(String menuId, String itemId, ConfigurationSection itemSection) {
+    private List<MenuItemEnchantment> readEnchantments(
+            String menuId,
+            String itemId,
+            ConfigurationSection itemSection
+    ) {
         String path = itemSection.contains("enchants") ? "enchants" : "enchantments";
         if (itemSection.contains(path) && !itemSection.isList(path)) {
             warn(menuId, "item '" + itemId + "' " + path + " must be a list");
@@ -299,7 +314,11 @@ public final class MenuRepository {
         return new MenuItemEnchantment(enchantment, level);
     }
 
-    private List<MenuCommand> readCommands(String menuId, String itemId, ConfigurationSection itemSection) {
+    private List<MenuCommand> readCommands(
+            String menuId,
+            String itemId,
+            ConfigurationSection itemSection
+    ) {
         if (itemSection.contains("commands") && !itemSection.isList("commands")) {
             warn(menuId, "item '" + itemId + "' commands must be a list");
             return Collections.emptyList();
@@ -315,7 +334,11 @@ public final class MenuRepository {
         return commands;
     }
 
-    private List<MenuClickAction> readClickActions(String menuId, String itemId, ConfigurationSection itemSection) {
+    private List<MenuClickAction> readClickActions(
+            String menuId,
+            String itemId,
+            ConfigurationSection itemSection
+    ) {
         List<MenuClickAction> clickActions = new ArrayList<>(2);
         addClickAction(clickActions, menuId, itemId, itemSection, "left-click", ClickType.LEFT);
         addClickAction(clickActions, menuId, itemId, itemSection, "right-click", ClickType.RIGHT);
@@ -355,16 +378,24 @@ public final class MenuRepository {
 
         String lowerCase = command.toLowerCase(Locale.ROOT);
         if (lowerCase.startsWith(PLAYER_PREFIX)) {
-            return createCommand(menuId, itemId, command.substring(PLAYER_PREFIX.length()).trim(), MenuCommandExecutor.PLAYER);
+            return createCommand(menuId, itemId, command.substring(PLAYER_PREFIX.length()).trim(),
+                    MenuCommandExecutor.PLAYER
+            );
         }
         if (lowerCase.startsWith(CONSOLE_PREFIX)) {
-            return createCommand(menuId, itemId, command.substring(CONSOLE_PREFIX.length()).trim(), MenuCommandExecutor.CONSOLE);
+            return createCommand(menuId, itemId, command.substring(CONSOLE_PREFIX.length()).trim(),
+                    MenuCommandExecutor.CONSOLE
+            );
         }
         if (lowerCase.startsWith(CONNECT_PREFIX)) {
-            return createCommand(menuId, itemId, command.substring(CONNECT_PREFIX.length()).trim(), MenuCommandExecutor.CONNECT);
+            return createCommand(menuId, itemId, command.substring(CONNECT_PREFIX.length()).trim(),
+                    MenuCommandExecutor.CONNECT
+            );
         }
         if (lowerCase.startsWith(MESSAGE_PREFIX)) {
-            return createCommand(menuId, itemId, command.substring(MESSAGE_PREFIX.length()).trim(), MenuCommandExecutor.MESSAGE);
+            return createCommand(menuId, itemId, command.substring(MESSAGE_PREFIX.length()).trim(),
+                    MenuCommandExecutor.MESSAGE
+            );
         }
         if (lowerCase.startsWith(CLOSE_PREFIX)) {
             return createCloseCommand(menuId, itemId, command.substring(CLOSE_PREFIX.length()).trim());
@@ -374,7 +405,12 @@ public final class MenuRepository {
         return null;
     }
 
-    private MenuCommand createCommand(String menuId, String itemId, String command, MenuCommandExecutor executor) {
+    private MenuCommand createCommand(
+            String menuId,
+            String itemId,
+            String command,
+            MenuCommandExecutor executor
+    ) {
         if (command.isEmpty()) {
             warn(menuId, "item '" + itemId + "' has an empty " + executor.name().toLowerCase(Locale.ROOT) + " command");
             return null;
@@ -432,7 +468,13 @@ public final class MenuRepository {
         return new MenuSound(sound, volume, pitch);
     }
 
-    private MenuSound parseSoundValue(String menuId, String path, String rawSound, float volume, float pitch) {
+    private MenuSound parseSoundValue(
+            String menuId,
+            String path,
+            String rawSound,
+            float volume,
+            float pitch
+    ) {
         String soundName = trimToEmpty(rawSound);
         if (soundName.isEmpty() || soundName.equalsIgnoreCase("NONE")) {
             return null;
@@ -446,7 +488,12 @@ public final class MenuRepository {
         return new MenuSound(sound, volume, pitch);
     }
 
-    private float parseFloat(String menuId, String path, Object rawValue, float defaultValue) {
+    private float parseFloat(
+            String menuId,
+            String path,
+            Object rawValue,
+            float defaultValue
+    ) {
         if (rawValue == null) {
             return defaultValue;
         }
@@ -470,7 +517,11 @@ public final class MenuRepository {
         return value;
     }
 
-    private Short parseItemData(String menuId, String itemId, ConfigurationSection itemSection) {
+    private Short parseItemData(
+            String menuId,
+            String itemId,
+            ConfigurationSection itemSection
+    ) {
         if (!itemSection.contains("data")) {
             return null;
         }
